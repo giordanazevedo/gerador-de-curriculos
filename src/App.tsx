@@ -84,7 +84,7 @@ function App() {
   const componentRef = useRef<HTMLDivElement>(null);
 
   const handlePrint = useReactToPrint({
-    content: () => componentRef.current,
+    contentRef: componentRef,
     documentTitle: `Curriculo_${resumeData.name.replace(/\s+/g, '_')}`,
   });
 
