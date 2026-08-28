@@ -1,0 +1,122 @@
+.app-container {
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-header {
+  background-color: #fff;
+  padding: 20px 40px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.app-header p {
+  margin: 0;
+  color: #666;
+}
+
+.app-main {
+  display: flex;
+  padding: 30px;
+  gap: 30px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.form-pane {
+  flex: 1;
+  max-width: 600px;
+  height: calc(100vh - 150px);
+  overflow-y: auto;
+  padding-right: 15px;
+}
+
+/* Custom scrollbar for form pane */
+.form-pane::-webkit-scrollbar {
+  width: 8px;
+}
+.form-pane::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+.form-pane::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+.form-pane::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.preview-pane {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.preview-header h2 {
+  margin: 0;
+  color: #333;
+}
+
+.btn-print {
+  background-color: #4a4e4d;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-print:hover {
+  background-color: #333;
+}
+
+.preview-wrapper {
+  background-color: #e0e0e0;
+  padding: 40px;
+  border-radius: 8px;
+  overflow-y: auto;
+  height: calc(100vh - 220px);
+  display: flex;
+  justify-content: center;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .resume-preview-container, .resume-preview-container * {
+    visibility: visible;
+  }
+  .resume-preview-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    box-shadow: none;
+    width: 210mm;
+    height: 297mm;
+  }
+  
+  /* Need to ensure background colors print properly */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
